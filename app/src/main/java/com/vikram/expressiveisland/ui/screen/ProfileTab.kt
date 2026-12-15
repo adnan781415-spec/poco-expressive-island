@@ -81,6 +81,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -115,6 +116,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vikram.expressiveisland.R
 import com.vikram.expressiveisland.notifications.TestCaller
 import com.vikram.expressiveisland.notifications.TestNotifier
+import com.vikram.expressiveisland.data.NotificationHistory
 import com.vikram.expressiveisland.permissions.Permissions
 import com.vikram.expressiveisland.ui.AppViewModel
 import com.vikram.expressiveisland.ui.components.ExpressiveSegmentedRow
@@ -138,6 +140,7 @@ enum class ProfileRoute {
     AppUpdates,
     Backup,
     Appearance,
+    NotificationHistory,
 }
 
 @Composable
@@ -155,6 +158,7 @@ fun ProfileTab(
     onImportSettings: () -> Unit,
     onOpenBackup: () -> Unit,
     onOpenAppearance: () -> Unit,
+    onOpenNotificationHistory: () -> Unit,
 ) {
     val routeStateHolder = rememberSaveableStateHolder()
     AnimatedContent(
@@ -168,6 +172,7 @@ fun ProfileTab(
                 ProfileRoute.Access, ProfileRoute.TestingTriggers, ProfileRoute.About,
                 ProfileRoute.AppUpdates, ProfileRoute.Backup, ProfileRoute.Appearance -> 1
                 ProfileRoute.PermissionDetails, ProfileRoute.Changelog -> 2
+                ProfileRoute.NotificationHistory -> 1
             }
             val dir = if (depth(targetState) > depth(initialState)) 1 else -1
             pageTransition(
@@ -193,6 +198,7 @@ fun ProfileTab(
                     onImportSettings = onImportSettings,
                     onOpenBackup = onOpenBackup,
                     onOpenAppearance = onOpenAppearance,
+                    onOpenNotificationHistory = onOpenNotificationHistory,
                 )
             }
 
@@ -222,7 +228,33 @@ fun ProfileTab(
 
             ProfileRoute.Backup -> BackupSubpage(contentPadding, onExportSettings, onImportSettings)
             ProfileRoute.Appearance -> AppearanceSubpage(viewModel, contentPadding)
+            ProfileRoute.NotificationHistory -> NotificationHistoryPage(contentPadding)
         }
+        }
+    }
+}
+
+@Composable
+private fun NotificationHistoryPage(contentPadding: PaddingValues) {
+    val context = LocalContext.current
+    var refresh by remember { mutableIntStateOf(0) }
+    val entries = remember(refresh) { NotificationHistory.read(context) }
+    Column(Modifier.fillMaxSize().padding(contentPadding)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.End) {
+            TextButton(onClick = { NotificationHistory.clear(context); refresh++ }) { Text("Clear history") }
+        }
+        if (entries.isEmpty()) {
+            Text("No saved notifications yet", Modifier.padding(24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else LazyColumn(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(entries) { item ->
+                Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
+                    Column(Modifier.padding(16.dp)) {
+                        Text(item.optString("title", item.optString("package")), style = MaterialTheme.typography.titleMedium)
+                        Text(item.optString("text"), style = MaterialTheme.typography.bodyMedium)
+                        Text(item.optString("package"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
         }
     }
 }
@@ -241,6 +273,7 @@ private fun ProfileList(
     onImportSettings: () -> Unit,
     onOpenBackup: () -> Unit,
     onOpenAppearance: () -> Unit,
+    onOpenNotificationHistory: () -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -280,6 +313,13 @@ private fun ProfileList(
                 description = "Export your settings or restore them from a backup",
                 onClick = onOpenBackup,
                 shape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp, topStart = 4.dp, topEnd = 4.dp),
+            )
+            ProfileDestinationCard(
+                icon = Icons.Rounded.Notifications,
+                title = "Notification history",
+                description = "Browse the latest 100 notifications saved on this phone",
+                onClick = onOpenNotificationHistory,
+                shape = RoundedCornerShape(4.dp),
             )
         }
 
@@ -2345,7 +2385,7 @@ private fun DevCard(
                     )
 
                     Text(
-                        text = "Developer of Expressive Island",
+                        text = "Developer of Poco Expressive Island",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -2478,7 +2518,7 @@ private fun DevAvatar() {
         }
     }
     Image(
-        painter = painterResource(R.drawable.dev_avatar),
+        painter = painterResource(R.drawable.dev_avatar_adnan),
         contentDescription = stringResource(R.string.dev_card_avatar),
         contentScale = ContentScale.Crop,
         modifier = Modifier.size(112.dp).clip(cookieShape),

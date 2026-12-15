@@ -10,10 +10,10 @@ Expressive Island turns your phone's camera cutout into a live area for notifica
 
 Notification content is handled on-device. Internet access is used by the in-app updater and, when you use the AI Assistant, to communicate with the AI provider you configure. Assistant prompts and relevant conversation context are sent to that provider; notification content is not sent to the updater.
 
-[![Download](https://img.shields.io/badge/Download-latest%20release-005AC1?style=for-the-badge\&logo=github\&logoColor=white)](https://github.com/hustlewithvikram/expressive-island/releases)
-[![Stars](https://img.shields.io/github/stars/hustlewithvikram/expressive-island?style=for-the-badge)](https://github.com/hustlewithvikram/expressive-island/stargazers)
-[![Fork](https://img.shields.io/github/forks/hustlewithvikram/expressive-island?style=for-the-badge)](https://github.com/hustlewithvikram/expressive-island/network/members)
-[![Issues](https://img.shields.io/github/issues/hustlewithvikram/expressive-island?style=for-the-badge)](https://github.com/hustlewithvikram/expressive-island/issues)
+[![Download](https://img.shields.io/badge/Download-latest%20release-005AC1?style=for-the-badge\&logo=github\&logoColor=white)](https://github.com/adnan781415-spec/poco-expressive-island/releases)
+[![Stars](https://img.shields.io/github/stars/hustlewithvikram/expressive-island?style=for-the-badge)](https://github.com/adnan781415-spec/poco-expressive-island/stargazers)
+[![Fork](https://img.shields.io/github/forks/hustlewithvikram/expressive-island?style=for-the-badge)](https://github.com/adnan781415-spec/poco-expressive-island/network/members)
+[![Issues](https://img.shields.io/github/issues/hustlewithvikram/expressive-island?style=for-the-badge)](https://github.com/adnan781415-spec/poco-expressive-island/issues)
 [![License](https://img.shields.io/badge/license-GPLv3-blue?style=for-the-badge)](LICENSE)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=for-the-badge\&logo=kotlin\&logoColor=white)](https://kotlinlang.org)
 
@@ -89,13 +89,13 @@ Everything is designed around Material Expressive shapes, motion, colours, and c
 
 <div align="center">
 
-[![Download the latest release](https://img.shields.io/badge/Download-latest%20release-005AC1?style=for-the-badge\&logo=github\&logoColor=white)](https://github.com/hustlewithvikram/expressive-island/releases)
+[![Download the latest release](https://img.shields.io/badge/Download-latest%20release-005AC1?style=for-the-badge\&logo=github\&logoColor=white)](https://github.com/adnan781415-spec/poco-expressive-island/releases)
 
 [![Download from Orion Store](https://img.shields.io/badge/Download-Orion%20Store-6C5CE7?style=for-the-badge)](https://rookieenough.github.io/Orion-Data/app/?id=expressive-island)
 
 </div>
 
-Two build types are available on the [Releases page](https://github.com/hustlewithvikram/expressive-island/releases):
+Two build types are available on the [Releases page](https://github.com/adnan781415-spec/poco-expressive-island/releases):
 
 - **Stable release:** The recommended release build for everyday use.
 - **Debug build:** A development/nightly-style build generated after commits to the `dev` and `main` branches. It may contain work in progress and is intended for testing.
@@ -233,7 +233,7 @@ The accessibility service displays the island overlay and handles its interactio
 <details>
 <summary>What is the difference between Stable and Debug builds?</summary>
 
-Stable builds are recommended for everyday use. Debug builds are development/nightly-style builds generated after commits to the `dev` and `main` branches and may include unfinished changes. Both are available on the [Releases page](https://github.com/hustlewithvikram/expressive-island/releases).
+Stable builds are recommended for everyday use. Debug builds are development/nightly-style builds generated after commits to the `dev` and `main` branches and may include unfinished changes. Both are available on the [Releases page](https://github.com/adnan781415-spec/poco-expressive-island/releases).
 </details>
 
 <details>
@@ -251,7 +251,7 @@ Notification content is handled locally and is not sent to the updater. If you u
 <details>
 <summary>Where can I report a bug or request a feature?</summary>
 
-Open an [Issue](https://github.com/hustlewithvikram/expressive-island/issues) and include your Android version, device model, and steps to reproduce the issue.
+Open an [Issue](https://github.com/adnan781415-spec/poco-expressive-island/issues) and include your Android version, device model, and steps to reproduce the issue.
 </details>
 
 <details>

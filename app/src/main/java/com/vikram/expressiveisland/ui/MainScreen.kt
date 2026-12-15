@@ -111,7 +111,8 @@ fun MainScreen(viewModel: AppViewModel = viewModel()) {
                 ProfileRoute.Changelog -> ProfileRoute.About
                 ProfileRoute.AppUpdates,
                 ProfileRoute.Backup,
-                ProfileRoute.Appearance -> ProfileRoute.List
+                ProfileRoute.Appearance,
+                ProfileRoute.NotificationHistory -> ProfileRoute.List
                 // First-level profile pages return to the Profile list.
                 ProfileRoute.Access,
                 ProfileRoute.TestingTriggers,
@@ -288,6 +289,7 @@ fun MainScreen(viewModel: AppViewModel = viewModel()) {
                             onOpenAppearance = { profileRoute = ProfileRoute.Appearance },
                             onOpenTestingTriggers = { profileRoute = ProfileRoute.TestingTriggers },
                             onOpenAbout = { profileRoute = ProfileRoute.About },
+                            onOpenNotificationHistory = { profileRoute = ProfileRoute.NotificationHistory },
                             onOpenUpdates = { profileRoute = ProfileRoute.AppUpdates },
                             onOpenChangelog = { profileRoute = ProfileRoute.Changelog },
                             onOpenPermissionDetails = {
@@ -350,6 +352,7 @@ fun MainScreen(viewModel: AppViewModel = viewModel()) {
                         ProfileRoute.PermissionDetails -> stringResource(R.string.profile_permissions_title)
                         ProfileRoute.Backup -> "Backup & restore"
                         ProfileRoute.Appearance -> "Appearance"
+                        ProfileRoute.NotificationHistory -> "Notification history"
                         ProfileRoute.List -> stringResource(R.string.nav_profile)
                     }
                 } else when (settingsRoute) {

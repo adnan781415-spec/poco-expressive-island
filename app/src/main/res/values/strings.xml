@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Expressive Island</string>
+    <string name="app_name">Poco Expressive Island</string>
     <string name="language_title">App language</string>
     <string name="language_desc">Choose a language and country or region. Languages without a translation pack currently use English.</string>
     <string name="language_system_default">System default</string>
@@ -579,8 +579,8 @@
     <string name="swipe_dir_right">Right</string>
     <string name="swipe_dir_both">Both</string>
     <string name="behaviour_swipe_target">Dismiss from</string>
-    <string name="behaviour_empty_pill">Persistent Pill</string>
-    <string name="behaviour_empty_pill_desc">Configure the pill that remains visible when no island event is active.</string>
+    <string name="behaviour_empty_pill">Always show island</string>
+    <string name="behaviour_empty_pill_desc">Keep the island visible when idle. Turn this off to show it only for music, notifications and events.</string>
     <string name="shows_when_empty_show_icon">Show icon</string>
     <string name="shows_when_empty_show_icon_desc">Display an icon on the pill while it is empty</string>
     <string name="shows_when_empty_container_color">Container color</string>
@@ -695,15 +695,15 @@
     <string name="permission_details_footer">The app is fully open source. Every permission above is declared in the manifest, and you can read the code that uses it on GitHub. The only network requests are the update checks and APK downloads you initiate.</string>
     <string name="profile_github_title">Open GitHub repository</string>
     <string name="profile_github_subtitle">View the source code and releases</string>
-    <string name="profile_github_project_url">https://github.com/hustlewithvikram/expressive-island</string>
-    <string name="profile_github_url">https://github.com/hustlewithvikram</string>
+    <string name="profile_github_project_url">https://github.com/adnan781415-spec/poco-expressive-island</string>
+    <string name="profile_github_url">https://github.com/adnan781415-spec/poco-expressive-island</string>
     <string name="profile_linkedin_url">https://www.linkedin.com/in/hustlewithvikram/</string>
     <string name="app_tagline">An offline dynamic island that follows Google\'s Material Expressive design</string>
     <string name="app_icon_description">Expressive Island icon</string>
-    <string name="dev_card_author">Made by Vikram Vishwakarma</string>
+    <string name="dev_card_author">Adnan</string>
     <string name="dev_card_github">View on GitHub</string>
     <string name="dev_card_linkedin">LinkedIn</string>
-    <string name="dev_card_avatar">Photo of the developer</string>
+    <string name="dev_card_avatar">Adnan’s Spider-Man avatar</string>
     <string name="profile_coffee_title">Buy me a coffee</string>
     <string name="profile_coffee_subtitle">Support the developer</string>
     <string name="profile_coffee_url">https://buymeacoffee.com/hustlewithvikram</string>

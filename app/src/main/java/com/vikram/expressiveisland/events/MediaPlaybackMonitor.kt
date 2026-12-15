@@ -31,6 +31,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 
 /**
  * Watches the device's active media sessions and drives the music tile. It keeps [NowPlayingBus]
@@ -64,6 +65,7 @@ class MediaPlaybackMonitor(private val context: Context) {
     // Artwork must survive playback-position callbacks. Many players publish a new PlaybackState
     // every second; decoding the same cover again and publishing null first makes the tile flicker.
     private var requestedArtworkKey: String? = null
+    private var sessionAccessWarningShown = false
 
     //
     private var showJob: Job? = null
@@ -92,6 +94,26 @@ class MediaPlaybackMonitor(private val context: Context) {
             manager.addOnActiveSessionsChangedListener(sessionsListener, listenerComponent)
             rebind(manager.getActiveSessions(listenerComponent))
         }.onFailure { Log.w(TAG, "Media session access unavailable", it) }
+
+        // Some Android 14 vendor builds occasionally drop the active-session callback while the
+        // accessibility overlay stays alive. Periodically reconcile the list so a newly playing
+        // YouTube/music session is still picked up, even if that callback was missed.
+        scope.launch {
+            while (isActive) {
+                delay(SESSION_RECHECK_MS)
+                runCatching { manager.getActiveSessions(listenerComponent) }
+                    .onSuccess { controllers ->
+                        sessionAccessWarningShown = false
+                        rebind(controllers)
+                    }
+                    .onFailure { error ->
+                        if (!sessionAccessWarningShown) {
+                            Log.w(TAG, "Cannot read active media sessions; check notification access", error)
+                            sessionAccessWarningShown = true
+                        }
+                    }
+            }
+        }
     }
 
     fun stop() {
@@ -382,5 +404,6 @@ class MediaPlaybackMonitor(private val context: Context) {
     private companion object {
         const val TAG = "MediaPlaybackMonitor"
         const val SHOW_DEBOUNCE_MS = 250L
+        const val SESSION_RECHECK_MS = 2_000L
     }
 }

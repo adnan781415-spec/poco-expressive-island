@@ -8,11 +8,11 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.vikram.expressiveisland"
+        applicationId = "com.antigem.pocoexpressiveisland"
         minSdk = 29
         targetSdk = 35
-        versionCode = 7
-        versionName = "0.1.8"
+        versionCode = 9
+        versionName = "0.1.8-poco1"
         buildConfigField("String", "BUILD_RUN_NUMBER", "\"${System.getenv("GITHUB_RUN_NUMBER") ?: "local"}\"")
         buildConfigField("String", "BUILD_RUN_ID", "\"${System.getenv("GITHUB_RUN_ID") ?: ""}\"")
         buildConfigField("String", "BUILD_COMMIT", "\"${System.getenv("GITHUB_SHA") ?: ""}\"")

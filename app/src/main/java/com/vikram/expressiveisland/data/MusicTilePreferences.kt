@@ -105,6 +105,16 @@ data class MusicTileSettings(
 }
 
 class MusicTilePreferences(private val context: Context) : JsonSerializable {
+    /** Keep music visible inside the player once for upgraded installs; user setting wins after. */
+    suspend fun enablePlayerVisibilityDefaultOnce() {
+        context.musicTileDataStore.edit { prefs ->
+            if (prefs[PLAYER_VISIBILITY_DEFAULT_MIGRATED] != true) {
+                prefs[VISIBLE_IN_PLAYER_APP] = MusicTileSettings.DEFAULT_VISIBLE_IN_PLAYER_APP
+                prefs[PLAYER_VISIBILITY_DEFAULT_MIGRATED] = true
+            }
+        }
+    }
+
     val settings: Flow<MusicTileSettings> = context.musicTileDataStore.data.map { prefs ->
         MusicTileSettings(
             showAlbumArt = prefs[SHOW_ALBUM_ART] ?: MusicTileSettings.DEFAULT_SHOW_ALBUM_ART,
@@ -327,6 +337,7 @@ class MusicTilePreferences(private val context: Context) : JsonSerializable {
         val ALBUM_ART_STROKE_COLOR = stringPreferencesKey("album_art_stroke_color")
         val EXPAND_ON_PLAY = booleanPreferencesKey("expand_on_play")
         val VISIBLE_IN_PLAYER_APP = booleanPreferencesKey("visible_in_player_app")
+        val PLAYER_VISIBILITY_DEFAULT_MIGRATED = booleanPreferencesKey("player_visibility_default_migrated")
         val SHOW_CONTROLS = booleanPreferencesKey("show_controls")
         val SKIP_COLOR = stringPreferencesKey("skip_button_color")
         val SKIP_OPACITY = floatPreferencesKey("skip_button_opacity")

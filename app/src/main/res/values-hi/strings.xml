@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">एक्सप्रेसिव आइलैंड</string>
+    <string name="app_name">पोको एक्सप्रेसिव आइलैंड</string>
     <string name="language_title">ऐप की भाषा</string>
     <string name="language_desc">ऐप के लिए भाषा और देश या क्षेत्र चुनें। जिन भाषाओं का अनुवाद उपलब्ध नहीं है, उनमें अंग्रेज़ी दिखाई जाएगी।</string>
     <string name="language_system_default">सिस्टम की भाषा</string>

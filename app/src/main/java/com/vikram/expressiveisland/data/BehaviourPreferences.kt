@@ -175,7 +175,8 @@ data class BehaviourSettings(
         const val MAX_NORMAL_SECONDS = 10
         const val MIN_COLLAPSE_SECONDS = 1
         const val MAX_COLLAPSE_SECONDS = 15
-        const val SHOWS_WHEN_EMPTY = false
+        // Keep the capsule present while idle; users can still turn this off in Behaviour settings.
+        const val SHOWS_WHEN_EMPTY = true
         const val SHOWS_WHEN_EMPTY_SHOW_ICON = false
         val DEFAULT_EMPTY_CLICK_ACTION = EmptyClickAction.NONE
         const val CENTER_SHOW_LABELS = true
@@ -195,6 +196,16 @@ data class BehaviourSettings(
 
 /** Persists [BehaviourSettings], always emitting a clamped collapse delay. */
 class BehaviourPreferences(private val context: Context) : JsonSerializable {
+
+    /** Enable the idle pill once for existing installs; subsequent user toggles are preserved. */
+    suspend fun enableAlwaysShowDefaultOnce() {
+        context.behaviourDataStore.edit { prefs ->
+            if (prefs[ALWAYS_SHOW_DEFAULT_MIGRATED] != true) {
+                prefs[SHOWS_WHEN_EMPTY] = BehaviourSettings.SHOWS_WHEN_EMPTY
+                prefs[ALWAYS_SHOW_DEFAULT_MIGRATED] = true
+            }
+        }
+    }
 
     val settings: Flow<BehaviourSettings> = context.behaviourDataStore.data.map { prefs ->
         val rawMode = prefs[HORIZONTAL_CUTOUT_MODE]
@@ -833,6 +844,7 @@ class BehaviourPreferences(private val context: Context) : JsonSerializable {
         val SWIPE_DISMISS_DIRECTION = stringPreferencesKey("swipe_dismiss_direction")
         val SWIPE_DISMISS_TARGET = stringPreferencesKey("swipe_dismiss_target")
         val SHOWS_WHEN_EMPTY = booleanPreferencesKey("shows_when_empty")
+        val ALWAYS_SHOW_DEFAULT_MIGRATED = booleanPreferencesKey("always_show_default_migrated")
         val SHOWS_WHEN_EMPTY_SHOW_ICON = booleanPreferencesKey("shows_when_empty_show_icon")
         val PILL_LEFT_WIDGET = stringPreferencesKey("persistent_pill_left_widget")
         val PILL_RIGHT_WIDGET = stringPreferencesKey("persistent_pill_right_widget")

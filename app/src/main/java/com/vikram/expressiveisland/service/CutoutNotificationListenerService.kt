@@ -410,6 +410,14 @@ class CutoutNotificationListenerService : NotificationListenerService() {
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
         val notification = sbn ?: return
+        val extrasForHistory = notification.notification.extras
+        com.vikram.expressiveisland.data.NotificationHistory.add(
+            this,
+            notification.packageName,
+            extrasForHistory?.getCharSequence(Notification.EXTRA_TITLE)?.toString(),
+            extrasForHistory?.getCharSequence(Notification.EXTRA_TEXT)?.toString(),
+            notification.postTime,
+        )
 
         // Phone call
         if (CallNotificationParser.isCall(notification)) {

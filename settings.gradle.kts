@@ -25,5 +25,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Expressive Cutout"
+rootProject.name = "Poco Expressive Island"
 include(":app")
